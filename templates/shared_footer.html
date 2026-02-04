@@ -1,0 +1,31 @@
+<footer class="app-footer">
+    <p>© 2026 VisionGuard AI Systems</p>
+    <p>Looking forward to further platform integration and improvements</p>
+</footer>
+
+<script>
+    // Smooth navigation experience
+    document.querySelectorAll(".header-nav a").forEach(link => {
+        link.addEventListener("click", function (e) {
+            if (this.href === window.location.href) return;
+
+            e.preventDefault();
+            document.body.style.opacity = "0";
+            document.body.style.transform = "translateY(12px)";
+
+            setTimeout(() => {
+                window.location.href = this.href;
+            }, 250);
+        });
+    });
+</script>
+
+
+<script>
+    const links = document.querySelectorAll(".header-nav a");
+    links.forEach(link => {
+        if (link.href === window.location.href) {
+            link.classList.add("active");
+        }
+    });
+</script>

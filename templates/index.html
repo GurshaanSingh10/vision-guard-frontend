@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VisionGuard AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- INTRO OVERLAY -->
+<div id="intro-overlay">
+    <div class="intro-content">
+        <h1 class="intro-logo">VisionGuard<span>AI</span></h1>
+        <p class="intro-tagline">Machine Learning Image Quality Analyzer</p>
+    </div>
+</div>
+
+
+{% include 'shared_header.html' %}
+
+<main class="container">
+    <h1>Blur Detection Engine</h1>
+    <p class="subtitle">
+        Upload images to classify blur using trained ML models
+    </p>
+
+    <form id="uploadForm">
+    <label class="file-upload">
+        <input type="file" id="images" multiple>
+        <span>Select Images</span>
+    </label>
+
+    <div class="upload-info" id="uploadInfo">
+        No images selected
+    </div>
+
+    <button type="submit">Run Analysis</button>
+</form>
+
+<div id="results"></div>
+
+</main>
+
+{% include 'shared_footer.html' %}
+
+<script>
+    const input = document.getElementById("imageInput");
+    const info = document.getElementById("uploadInfo");
+
+    input.addEventListener("change", () => {
+        const count = input.files.length;
+        info.textContent = count === 0
+            ? "No images selected"
+            : `${count} image(s) ready for upload`;
+    });
+</script>
+<script>
+    const intro = document.getElementById("intro-overlay");
+
+    if (sessionStorage.getItem("introPlayed")) {
+        intro.remove();
+    } else {
+        sessionStorage.setItem("introPlayed", "true");
+
+        // remove after animation completes
+        setTimeout(() => {
+            intro.remove();
+        }, 2800); // total duration synced with CSS
+    }
+</script>
+
+<script>
+const input = document.getElementById("images");
+const info = document.getElementById("uploadInfo");
+const form = document.getElementById("uploadForm");
+const resultsDiv = document.getElementById("results");
+
+input.addEventListener("change", () => {
+    const count = input.files.length;
+    info.textContent = count === 0
+        ? "No images selected"
+        : `${count} image(s) ready for upload`;
+});
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (input.files.length === 0) {
+        alert("Please select images first");
+        return;
+    }
+
+    resultsDiv.innerHTML = "<p>Analyzing images...</p>";
+
+    const formData = new FormData();
+    for (const file of input.files) {
+        formData.append("files", file);
+    }
+
+    try {
+        const response = await fetch("https://YOUR_BACKEND_URL/predict", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        let html = "<h3>Results</h3><ul>";
+        data.results.forEach(r => {
+            html += `<li>${r.filename} → <b>${r.prediction}</b></li>`;
+        });
+        html += "</ul>";
+
+        resultsDiv.innerHTML = html;
+
+    } catch (err) {
+        resultsDiv.innerHTML = "<p>Server error. Try again later.</p>";
+    }
+});
+</script>
+
+</body>
+</html>

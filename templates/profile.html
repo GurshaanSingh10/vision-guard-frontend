@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% include 'shared_header.html' %}
+
+<div class="page-container">
+    <h1>User Profile</h1>
+    <p>Status: Guest User</p>
+    <p class="muted">
+        Authentication and dashboards coming soon.
+    </p>
+</div>
+
+{% include 'shared_footer.html' %}
+</body>
+</html>
